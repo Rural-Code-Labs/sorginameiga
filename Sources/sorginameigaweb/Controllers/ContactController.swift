@@ -6,10 +6,6 @@ import Vapor
 /// only — the legacy contact form (`contactos_old.php` + `enviaremail.php`) was
 /// removed by the owners in favour of direct email / phone / WhatsApp.
 final class ContactController: RouteCollection, Sendable {
-    /// Kennel contact details (language-independent).
-    private static let email = "sorginameiga@hotmail.com"
-    private static let phones = ["696 214 610", "629 088 980"]
-
     func boot(routes: any RoutesBuilder) throws {
         routes.get("contacto", use: spanish)
         routes.get("en", "contact", use: english)
@@ -24,6 +20,8 @@ final class ContactController: RouteCollection, Sendable {
             for: language,
             spanishURL: "/contacto",
             englishURL: "/en/contact",
+            pageTitle: translation.contact,
+            pageDescription: translation.metaContact,
             on: req
         )
         return try await req.view.render(
@@ -32,8 +30,8 @@ final class ContactController: RouteCollection, Sendable {
                 layout: layout,
                 title: translation.contact,
                 text: translation.formText,
-                email: Self.email,
-                phones: Self.phones
+                email: BusinessContact.shared.email,
+                phones: BusinessContact.shared.phones
             )
         )
     }

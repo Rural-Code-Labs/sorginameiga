@@ -40,6 +40,8 @@ final class GalleryController: RouteCollection, Sendable {
             for: language,
             spanishURL: "/galeria",
             englishURL: "/en/gallery",
+            pageTitle: translation.gallery,
+            pageDescription: translation.metaGallery,
             on: req
         )
         return try await req.view.render(

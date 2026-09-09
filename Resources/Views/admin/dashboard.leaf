@@ -13,7 +13,17 @@
     <h2>Notas de versión</h2>
 
     <article class="version">
-        <h3>Versión 2.4 <span class="version-date">[17 de julio de 2026] · Actual</span></h3>
+        <h3>Versión 2.5 <span class="version-date">[septiembre de 2026] · Actual</span></h3>
+        <p class="version-scope">En la web (no se nota a simple vista)</p>
+        <ul>
+            <li>Cada página tiene ahora su <strong>propio título y descripción</strong> (antes todas compartían el mismo), lo que ayuda a que Google la indexe y muestre mejor en las búsquedas.</li>
+            <li>Al compartir un enlace de la web en WhatsApp, Facebook o Instagram, ahora aparece una <strong>vista previa</strong> con foto, título y descripción de esa página en concreto.</li>
+            <li>Se añadieron los ficheros técnicos <code>robots.txt</code> y <code>sitemap.xml</code> que los buscadores usan para encontrar y rastrear todas las páginas de la web, incluida la ficha de cada perro.</li>
+        </ul>
+    </article>
+
+    <article class="version">
+        <h3>Versión 2.4 <span class="version-date">[17 de julio de 2026]</span></h3>
         <p class="version-scope">En Administración — Estadísticas de visitas</p>
         <ul>
             <li>El panel ahora explica la diferencia entre el <strong>contador histórico</strong> de la web (impresiones de página acumuladas desde su nacimiento) y los datos de Google Analytics, que solo abarcan <strong>desde mediados de julio de 2026</strong> y solo cuentan a quienes <strong>aceptan las cookies</strong>.</li>

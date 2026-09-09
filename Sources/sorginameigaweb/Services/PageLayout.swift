@@ -4,16 +4,29 @@ import Vapor
 /// Builds the `LayoutContext` shared by every page: the localized menu, the
 /// language-switcher targets and the footer visit counter.
 enum PageLayout {
+    /// Generic social-preview photo used as the Open Graph image on pages
+    /// that don't have a more specific one (e.g. a dog's own cover photo).
+    static let defaultOGImagePath = "/images/fotopresentacion.jpg"
+
     /// Assembles the layout for a request. `spanishURL` / `englishURL` are the
     /// current page's URLs in each language so the header flags keep the user
-    /// on the same page when switching language.
+    /// on the same page when switching language. `pageTitle` / `pageDescription`
+    /// feed the page's `<title>`, meta description, canonical link and Open
+    /// Graph tags; `ogImagePath` defaults to the site's generic social preview
+    /// photo but can be overridden (e.g. a dog's own cover photo).
     static func build(
         for language: Language,
         spanishURL: String,
         englishURL: String,
+        pageTitle: String,
+        pageDescription: String,
+        ogImagePath: String = PageLayout.defaultOGImagePath,
         on req: Request
     ) async -> LayoutContext {
         let translation = req.localization.translation(for: language)
+        let siteURL = SiteURL.fromEnvironment()
+        let currentURL = language == .esp ? spanishURL : englishURL
+        let business = BusinessContact.shared
         return LayoutContext(
             lang: language.htmlLang,
             spanishURL: spanishURL,
@@ -22,7 +35,18 @@ enum PageLayout {
             visitCount: await registerVisit(on: req),
             social: SocialLinks.fromEnvironment(),
             analytics: Analytics.fromEnvironment(),
-            t: translation
+            t: translation,
+            siteURL: siteURL,
+            seo: SEOContext(
+                title: pageTitle,
+                description: pageDescription,
+                canonicalURL: siteURL + currentURL,
+                ogImageURL: siteURL + ogImagePath
+            ),
+            alternateSpanishURL: siteURL + spanishURL,
+            alternateEnglishURL: siteURL + englishURL,
+            businessEmail: business.email,
+            businessPhone: business.phones.first ?? ""
         )
     }
 
