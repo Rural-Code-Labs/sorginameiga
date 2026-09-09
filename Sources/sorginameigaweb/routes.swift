@@ -11,6 +11,7 @@ func routes(_ app: Application) throws {
     try app.register(collection: GalleryController())
     try app.register(collection: PuppyController())
     try app.register(collection: ContactController())
+    try app.register(collection: SitemapController())
 
     // Admin: auth + dashboard.
     try app.register(collection: AdminController())

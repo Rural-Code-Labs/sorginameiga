@@ -47,4 +47,14 @@ struct Translation: Encodable, Sendable {
 
     // Home page — contains HTML markup, rendered raw in the template.
     let presentation: String // $PRESENTACION
+
+    // Per-page meta description (SEO, phase 16). `metaDogTemplate` has a
+    // single `%@` placeholder for the dog's name.
+    let metaHome: String
+    let metaMales: String
+    let metaFemales: String
+    let metaPuppies: String
+    let metaGallery: String
+    let metaContact: String
+    let metaDogTemplate: String
 }

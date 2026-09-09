@@ -528,4 +528,81 @@ struct sorginameigawebTests {
             #expect(html.contains("value=\"2026\" selected"))
         }
     }
+
+    // MARK: - SEO (phase 16)
+
+    @Test("Each public page has its own title and meta description")
+    func perPageTitlesAndDescriptions() async throws {
+        try await withApp { app in
+            let cases: [(String, String)] = [
+                ("/", "Criadero Lhasa Apso"),
+                ("/machos", "Machos"),
+                ("/hembras", "Hembras"),
+                ("/cachorros", "Cachorros"),
+                ("/galeria", "Galería Multimedia"),
+                ("/contacto", "Contactos"),
+            ]
+            for (path, expectedTitle) in cases {
+                try await app.testing().test(.GET, path, afterResponse: { res async in
+                    #expect(res.status == .ok)
+                    #expect(res.body.string.contains("<title>\(expectedTitle) · Sorgiña Meiga</title>"))
+                    #expect(res.body.string.contains("<meta name=\"description\""))
+                })
+            }
+        }
+    }
+
+    @Test("Canonical and hreflang links point at the absolute site URL")
+    func canonicalAndHreflang() async throws {
+        try await withApp { app in
+            try await app.testing().test(.GET, "/machos", afterResponse: { res async in
+                #expect(res.body.string.contains("<link rel=\"canonical\" href=\"https://sorginameiga.com/machos\">"))
+                #expect(res.body.string.contains("hreflang=\"es\" href=\"https://sorginameiga.com/machos\""))
+                #expect(res.body.string.contains("hreflang=\"en\" href=\"https://sorginameiga.com/en/males\""))
+            })
+            try await app.testing().test(.GET, "en/males", afterResponse: { res async in
+                #expect(res.body.string.contains("<link rel=\"canonical\" href=\"https://sorginameiga.com/en/males\">"))
+            })
+            // /es is an alias of / — it must canonicalize to / itself, not to /es.
+            try await app.testing().test(.GET, "/es", afterResponse: { res async in
+                #expect(res.body.string.contains("<link rel=\"canonical\" href=\"https://sorginameiga.com/\">"))
+            })
+        }
+    }
+
+    @Test("A dog's detail page uses its own name and photo for title and Open Graph")
+    func dogDetailSEO() async throws {
+        try await withApp { app in
+            try await app.testing().test(.GET, "/perro/27", afterResponse: { res async in
+                #expect(res.status == .ok)
+                #expect(res.body.string.contains("<meta property=\"og:url\" content=\"https://sorginameiga.com/perro/27\">"))
+                #expect(res.body.string.contains("<meta property=\"og:image\" content=\"https://sorginameiga.com/images/27/0.jpg"))
+                #expect(!res.body.string.contains("og:image\" content=\"https://sorginameiga.com/images/fotopresentacion.jpg"))
+            })
+        }
+    }
+
+    @Test("Sitemap lists static pages and every seeded dog in both languages")
+    func sitemap() async throws {
+        try await withApp { app in
+            try await app.testing().test(.GET, "/sitemap.xml", afterResponse: { res async in
+                #expect(res.status == .ok)
+                #expect(res.headers.contentType?.description.contains("xml") == true)
+                #expect(res.body.string.contains("<loc>https://sorginameiga.com/</loc>"))
+                #expect(res.body.string.contains("<loc>https://sorginameiga.com/perro/27</loc>"))
+                #expect(res.body.string.contains("<loc>https://sorginameiga.com/en/dog/27</loc>"))
+            })
+        }
+    }
+
+    @Test("robots.txt is served and points at the sitemap")
+    func robotsTxt() async throws {
+        try await withApp { app in
+            try await app.testing().test(.GET, "/robots.txt", afterResponse: { res async in
+                #expect(res.status == .ok)
+                #expect(res.body.string.contains("Disallow: /admin/"))
+                #expect(res.body.string.contains("Sitemap: https://sorginameiga.com/sitemap.xml"))
+            })
+        }
+    }
 }

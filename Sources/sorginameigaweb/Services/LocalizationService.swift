@@ -50,7 +50,14 @@ final class LocalizationService: Sendable {
             <p>P.D. El nombre Sorgiña-Meiga significa bruja-bruja, en euskera y en gallego. ¿Lo pilláis?</p>
             <p>Según el estándar de la raza, el carácter del lhasa es prudente y desconfiado con los extraños, aunque con los suyos es cariñoso, fiel y tranquilo. Es un perro alegre, muy seguro de sí mismo y poco ladrador, solo cuando tiene que avisar de algo extraño. </p>
             <p>Según nuestra experiencia, la gran mayoría cumple estas características, pero como siempre hay excepciones: en el criadero tenemos algunos que se van con cualquiera que les ponga una correa.</p>
-            """
+            """,
+            metaHome: "Criadero de lhasa apso Sorgiña-Meiga: conoce a nuestros perros, cachorros y galería de fotos y vídeos.",
+            metaMales: "Machos lhasa apso del criadero Sorgiña-Meiga: fotos y pedigrí de 4 generaciones de cada perro.",
+            metaFemales: "Hembras lhasa apso del criadero Sorgiña-Meiga: fotos y pedigrí de 4 generaciones de cada perra.",
+            metaPuppies: "Cachorros de lhasa apso disponibles en el criadero Sorgiña-Meiga, con fotos y disponibilidad.",
+            metaGallery: "Galería multimedia del criadero Sorgiña-Meiga: fotos y vídeos de nuestros lhasa apso.",
+            metaContact: "Contacta con el criadero Sorgiña-Meiga por correo, teléfono o WhatsApp.",
+            metaDogTemplate: "%@, lhasa apso del criadero Sorgiña-Meiga. Fotos y pedigrí de 4 generaciones."
         )
 
         english = Translation(
@@ -92,7 +99,14 @@ final class LocalizationService: Sendable {
             <p>Sorgiña-Meiga means witch-witch in Galician and Basque. Got it?</p>
             <p>According to the breed standard, Lhasas are prudent and suspicious with people they don't know, although they are cheerful, loyal and quiet with the people they know. They rarely bark, only when they have to warn about something unknown.</p>
             <p>Our experience is that most of them meet these standards, but there are exceptions. In our kennel we have some dogs you could take with you just by showing a dog leash!</p>
-            """
+            """,
+            metaHome: "Sorgiña-Meiga lhasa apso kennel: meet our dogs, puppies and photo/video gallery.",
+            metaMales: "Male lhasa apsos from the Sorgiña-Meiga kennel: photos and a 4-generation pedigree for each dog.",
+            metaFemales: "Female lhasa apsos from the Sorgiña-Meiga kennel: photos and a 4-generation pedigree for each dog.",
+            metaPuppies: "Lhasa apso puppies available at the Sorgiña-Meiga kennel, with photos and availability.",
+            metaGallery: "Multimedia gallery of the Sorgiña-Meiga kennel: photos and videos of our lhasa apsos.",
+            metaContact: "Get in touch with the Sorgiña-Meiga kennel by email, phone or WhatsApp.",
+            metaDogTemplate: "%@, a lhasa apso from the Sorgiña-Meiga kennel. Photos and a 4-generation pedigree."
         )
     }
 

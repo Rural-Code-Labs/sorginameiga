@@ -4,6 +4,15 @@ struct MenuItem: Encodable {
     let url: String
 }
 
+/// Per-page SEO metadata, resolved to absolute URLs by `PageLayout.build`
+/// so templates never need to concatenate strings.
+struct SEOContext: Encodable {
+    let title: String
+    let description: String
+    let canonicalURL: String
+    let ogImageURL: String
+}
+
 /// Context shared by every page through the Leaf layout (`base` + partials).
 ///
 /// Carries the current language, the language-switcher targets (which preserve
@@ -26,4 +35,16 @@ struct LayoutContext: Encodable {
     let analytics: Analytics
     /// Translated strings for the current language.
     let t: Translation
+    /// The site's public base URL (no trailing slash).
+    let siteURL: String
+    /// Per-page title/description/canonical/OG image, already resolved to absolute URLs.
+    let seo: SEOContext
+    /// Absolute URL of the Spanish version of this page (for `hreflang`).
+    let alternateSpanishURL: String
+    /// Absolute URL of the English version of this page (for `hreflang`).
+    let alternateEnglishURL: String
+    /// Kennel contact email, for the sitewide JSON-LD block.
+    let businessEmail: String
+    /// Kennel contact phone, for the sitewide JSON-LD block.
+    let businessPhone: String
 }

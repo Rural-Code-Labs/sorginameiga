@@ -39,6 +39,7 @@ final class DogController: RouteCollection, Sendable {
 
         let translation = req.localization.translation(for: language)
         let title = sex == .male ? translation.males : translation.females
+        let description = sex == .male ? translation.metaMales : translation.metaFemales
         let cards = dogs.map { dog in
             DogCard(
                 id: dog.id ?? 0,
@@ -53,6 +54,8 @@ final class DogController: RouteCollection, Sendable {
             for: language,
             spanishURL: spanishURL,
             englishURL: englishURL,
+            pageTitle: title,
+            pageDescription: description,
             on: req
         )
         return try await req.view.render(
@@ -76,12 +79,6 @@ final class DogController: RouteCollection, Sendable {
             throw Abort(.notFound)
         }
 
-        let layout = await PageLayout.build(
-            for: language,
-            spanishURL: detailURL(language: .esp, id: id),
-            englishURL: detailURL(language: .ing, id: id),
-            on: req
-        )
         let listing = listingURLs(sex: dog.sexValue ?? .female)
         let backURL = language == .esp ? listing.0 : listing.1
 
@@ -105,6 +102,17 @@ final class DogController: RouteCollection, Sendable {
                 thumbs.append(.video(video, alt: dog.name))
             }
         }
+
+        let translation = req.localization.translation(for: language)
+        let layout = await PageLayout.build(
+            for: language,
+            spanishURL: detailURL(language: .esp, id: id),
+            englishURL: detailURL(language: .ing, id: id),
+            pageTitle: dog.name,
+            pageDescription: String(format: translation.metaDogTemplate, dog.name),
+            ogImagePath: cover?.thumb ?? PageLayout.defaultOGImagePath,
+            on: req
+        )
 
         return try await req.view.render(
             "dog",

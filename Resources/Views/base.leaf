@@ -48,7 +48,42 @@
         <link href="/style.css" type="text/css" rel="stylesheet" />
         <link rel="shortcut icon" href="/images/favicon.ico" />
         <script src="/lightbox.js" defer></script>
-        <title>Sorgiña Meiga · #(layout.t.title)</title>
+        <title>#(layout.seo.title) · Sorgiña Meiga</title>
+        <meta name="description" content="#(layout.seo.description)">
+        <link rel="canonical" href="#(layout.seo.canonicalURL)">
+        <link rel="alternate" hreflang="es" href="#(layout.alternateSpanishURL)">
+        <link rel="alternate" hreflang="en" href="#(layout.alternateEnglishURL)">
+        <link rel="alternate" hreflang="x-default" href="#(layout.alternateSpanishURL)">
+
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="Sorgiña Meiga">
+        <meta property="og:title" content="#(layout.seo.title)">
+        <meta property="og:description" content="#(layout.seo.description)">
+        <meta property="og:url" content="#(layout.seo.canonicalURL)">
+        <meta property="og:image" content="#(layout.seo.ogImageURL)">
+        #if(layout.lang == "es"):
+        <meta property="og:locale" content="es_ES">
+        #else:
+        <meta property="og:locale" content="en_US">
+        #endif
+        <meta name="twitter:card" content="summary_large_image">
+
+        <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            "name": "Sorgiña Meiga",
+            "url": "#(layout.siteURL)",
+            "sameAs": ["#(layout.social.instagram)", "#(layout.social.facebook)"],
+            "contactPoint": {
+                "@type": "ContactPoint",
+                "email": "#(layout.businessEmail)",
+                "telephone": "#(layout.businessPhone)",
+                "contactType": "customer service",
+                "areaServed": "ES"
+            }
+        }
+        </script>
     </head>
     <body>
         #extend("partials/header")

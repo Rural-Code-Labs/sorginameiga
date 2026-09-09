@@ -22,10 +22,13 @@ final class HomeController: RouteCollection, Sendable {
     }
 
     private func render(_ language: Language, on req: Request) async throws -> View {
+        let translation = req.localization.translation(for: language)
         let layout = await PageLayout.build(
             for: language,
             spanishURL: "/",
             englishURL: "/en",
+            pageTitle: translation.title,
+            pageDescription: translation.metaHome,
             on: req
         )
         return try await req.view.render("home", HomeContext(layout: layout))

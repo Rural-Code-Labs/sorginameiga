@@ -197,7 +197,10 @@ Optional overrides: `ADMIN_PASSWORD` (seeds the admin password on first migrate)
 public site behind a cookie-consent banner; analytics is off when it is unset),
 and `GA_PROPERTY_ID` (the numeric GA4 property id that enables the admin
 `/admin/estadisticas` dashboard via the GA4 Data API; the page shows a
-"not configured" notice when it is unset).
+"not configured" notice when it is unset). `SITE_URL` (default
+`https://sorginameiga.com`) is the base URL used to build canonical links,
+hreflang alternates, Open Graph tags and `sitemap.xml`; only worth overriding
+for local testing against a different origin.
 
 ## Database & seed data
 
@@ -228,6 +231,7 @@ the legacy database (now decommissioned).
 | 13 | Multimedia galleries (v2.3) — embedded YouTube/Vimeo videos mixed with photos on dogs/puppies/galleries; in-place editing (replace photo / change video URL); mobile cookie-banner fix | ✅ Done |
 | 14 | Admin analytics (v2.3) — Google Analytics visits dashboard in the panel (`/admin/estadisticas`): summary, trend chart, top pages/countries/devices via the GA4 Data API | ✅ Done |
 | 15 | Stats rework (v2.4) — legacy-counter vs GA explanation, countries with flags, rolling-year KPI + per-year monthly chart with year selector, traffic sources, and month drill-down (daily + breakdowns per month) | ✅ Done |
+| 16 | SEO / visibility (v2.5) — per-page title/meta description, canonical + hreflang, Open Graph/Twitter cards, sitewide JSON-LD `Organization`, `robots.txt` and a dynamic `sitemap.xml` | ✅ Done |
 
 The site is **live in production** at **https://sorginameiga.com** on Google
 Cloud Run (`europe-west1`), with Google-managed SSL. The legacy PHP/MySQL host

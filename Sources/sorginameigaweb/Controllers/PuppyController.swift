@@ -44,6 +44,8 @@ final class PuppyController: RouteCollection, Sendable {
             for: language,
             spanishURL: "/cachorros",
             englishURL: "/en/puppies",
+            pageTitle: translation.puppies,
+            pageDescription: translation.metaPuppies,
             on: req
         )
         return try await req.view.render(
