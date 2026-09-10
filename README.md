@@ -232,6 +232,7 @@ the legacy database (now decommissioned).
 | 14 | Admin analytics (v2.3) — Google Analytics visits dashboard in the panel (`/admin/estadisticas`): summary, trend chart, top pages/countries/devices via the GA4 Data API | ✅ Done |
 | 15 | Stats rework (v2.4) — legacy-counter vs GA explanation, countries with flags, rolling-year KPI + per-year monthly chart with year selector, traffic sources, and month drill-down (daily + breakdowns per month) | ✅ Done |
 | 16 | SEO / visibility (v2.5) — per-page title/meta description, canonical + hreflang, Open Graph/Twitter cards, sitewide JSON-LD `Organization`, `robots.txt` and a dynamic `sitemap.xml` | ✅ Done |
+| 17 | Privacy policy + contact page (v2.6) — `/privacidad` / `/en/privacy` covering the cookie-consent banner (GA4), linked from the footer and the banner itself; contact page redesigned with a full-width email card plus call/WhatsApp action buttons per phone number | ✅ Done |
 
 The site is **live in production** at **https://sorginameiga.com** on Google
 Cloud Run (`europe-west1`), with Google-managed SSL. The legacy PHP/MySQL host

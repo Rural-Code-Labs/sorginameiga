@@ -104,7 +104,7 @@
 
         #if(layout.analytics.enabled):
         <div id="cookie-banner" class="cookie-banner" role="dialog" aria-live="polite" hidden>
-            <p class="cookie-text">#(layout.t.cookieText)</p>
+            <p class="cookie-text">#(layout.t.cookieText) <a href="#(layout.privacyURL)">#(layout.t.privacyPolicyTitle)</a></p>
             <div class="cookie-actions">
                 <button type="button" class="cookie-btn cookie-reject" onclick="cookieConsent(false)">#(layout.t.cookieReject)</button>
                 <button type="button" class="cookie-btn cookie-accept" onclick="cookieConsent(true)">#(layout.t.cookieAccept)</button>

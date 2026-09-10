@@ -1,6 +1,7 @@
 <footer class="site-footer">
     <div class="container footer-inner">
         <p class="footer-count">#if(layout.visitCount):#(layout.t.totalOf)<strong>#(layout.visitCount)</strong>#(layout.t.visitsSince)#endif</p>
+        <p class="footer-links"><a href="#(layout.privacyURL)">#(layout.t.privacyPolicyTitle)</a></p>
         <p class="footer-credits">#(layout.t.credits)</p>
     </div>
 </footer>

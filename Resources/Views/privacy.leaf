@@ -1,0 +1,8 @@
+#extend("base"):
+#export("content"):
+<section class="container legal-page">
+    <h1 class="page-title">#(layout.t.privacyPolicyTitle)</h1>
+    #unsafeHTML(layout.t.privacyPolicyContent)
+</section>
+#endexport
+#endextend

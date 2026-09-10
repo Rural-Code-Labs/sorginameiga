@@ -46,7 +46,8 @@ enum PageLayout {
             alternateSpanishURL: siteURL + spanishURL,
             alternateEnglishURL: siteURL + englishURL,
             businessEmail: business.email,
-            businessPhone: business.phones.first ?? ""
+            businessPhone: business.phones.first ?? "",
+            privacyURL: language == .esp ? "/privacidad" : "/en/privacy"
         )
     }
 

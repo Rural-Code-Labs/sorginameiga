@@ -13,7 +13,18 @@
     <h2>Notas de versión</h2>
 
     <article class="version">
-        <h3>Versión 2.5 <span class="version-date">[septiembre de 2026] · Actual</span></h3>
+        <h3>Versión 2.6 <span class="version-date">[septiembre de 2026] · Actual</span></h3>
+        <p class="version-scope">En la web</p>
+        <ul>
+            <li>Nueva <strong>página de política de privacidad</strong> (en español e inglés), enlazada desde el pie de página y desde el propio aviso de cookies.</li>
+            <li>Explica qué información se recoge (nada mediante formularios; solo estadísticas de Google Analytics si el visitante acepta las cookies), quién es la responsable y cómo ejercer tus derechos (consultas de privacidad gestionadas por Rural Code Labs).</li>
+            <li>Página de <strong>Contactos</strong> rediseñada: el correo tiene su propia tarjeta (ya no se corta) del mismo ancho que las dos tarjetas de teléfono; cada teléfono tiene ahora botones separados para <strong>llamar</strong> y para escribir por <strong>WhatsApp</strong>.</li>
+            <li>Pie de página reordenado: visitas, política de privacidad y créditos en la misma fila.</li>
+        </ul>
+    </article>
+
+    <article class="version">
+        <h3>Versión 2.5 <span class="version-date">[septiembre de 2026]</span></h3>
         <p class="version-scope">En la web (no se nota a simple vista)</p>
         <ul>
             <li>Cada página tiene ahora su <strong>propio título y descripción</strong> (antes todas compartían el mismo), lo que ayuda a que Google la indexe y muestre mejor en las búsquedas.</li>

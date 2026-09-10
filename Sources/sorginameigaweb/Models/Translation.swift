@@ -32,6 +32,7 @@ struct Translation: Encodable, Sendable {
     let formName: String    // $F_NOMBRE
     let formEmail: String   // $F_CORREO
     let formPhone: String   // $F_TELEFONO
+    let callAction: String  // "Llamar" / "Call" button next to each phone number
     let formSubject: String // $F_ASUNTO
     let formMessage: String // $F_MENSAJE
     let formSend: String    // $F_ENVIAR
@@ -57,4 +58,10 @@ struct Translation: Encodable, Sendable {
     let metaGallery: String
     let metaContact: String
     let metaDogTemplate: String
+
+    // Privacy policy page (phase 17). `privacyPolicyContent` contains HTML
+    // markup, rendered raw in the template — same mechanism as `presentation`.
+    let privacyPolicyTitle: String
+    let metaPrivacyPolicy: String
+    let privacyPolicyContent: String
 }

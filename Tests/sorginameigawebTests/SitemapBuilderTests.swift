@@ -18,6 +18,8 @@ struct SitemapBuilderTests {
         #expect(xml.contains("<loc>https://example.com/en</loc>"))
         #expect(xml.contains("<loc>https://example.com/machos</loc>"))
         #expect(xml.contains("<loc>https://example.com/en/gallery</loc>"))
+        #expect(xml.contains("<loc>https://example.com/privacidad</loc>"))
+        #expect(xml.contains("<loc>https://example.com/en/privacy</loc>"))
     }
 
     @Test("Each dog gets a Spanish and an English detail URL")

@@ -215,6 +215,10 @@ struct sorginameigawebTests {
                 #expect(res.status == .ok)
                 #expect(res.body.string.contains("sorginameiga@hotmail.com"))
                 #expect(res.body.string.contains("696 214 610"))
+                #expect(res.body.string.contains("href=\"tel:+34696214610\""))
+                #expect(res.body.string.contains("href=\"https://wa.me/34696214610\""))
+                #expect(res.body.string.contains("href=\"tel:+34629088980\""))
+                #expect(res.body.string.contains("href=\"https://wa.me/34629088980\""))
             })
             try await app.testing().test(.GET, "en/contact", afterResponse: { res async in
                 #expect(res.status == .ok)
@@ -602,6 +606,50 @@ struct sorginameigawebTests {
                 #expect(res.status == .ok)
                 #expect(res.body.string.contains("Disallow: /admin/"))
                 #expect(res.body.string.contains("Sitemap: https://sorginameiga.com/sitemap.xml"))
+            })
+        }
+    }
+
+    // MARK: - Privacy policy (phase 17)
+
+    @Test("Privacy policy page renders in both languages with its own SEO metadata")
+    func privacyPolicyPage() async throws {
+        try await withApp { app in
+            try await app.testing().test(.GET, "/privacidad", afterResponse: { res async in
+                #expect(res.status == .ok)
+                #expect(res.body.string.contains("<title>Política de privacidad · Sorgiña Meiga</title>"))
+                #expect(res.body.string.contains("Pilar Díaz"))
+                #expect(res.body.string.contains("Google Analytics"))
+                #expect(res.body.string.contains("<link rel=\"canonical\" href=\"https://sorginameiga.com/privacidad\">"))
+            })
+            try await app.testing().test(.GET, "en/privacy", afterResponse: { res async in
+                #expect(res.status == .ok)
+                #expect(res.body.string.contains("<title>Privacy Policy · Sorgiña Meiga</title>"))
+                #expect(res.body.string.contains("Google Analytics"))
+            })
+        }
+    }
+
+    @Test("The footer links to the privacy policy in the current language")
+    func footerPrivacyLink() async throws {
+        try await withApp { app in
+            try await app.testing().test(.GET, "/", afterResponse: { res async in
+                #expect(res.body.string.contains("href=\"/privacidad\">Política de privacidad</a>"))
+            })
+            try await app.testing().test(.GET, "/en", afterResponse: { res async in
+                #expect(res.body.string.contains("href=\"/en/privacy\">Privacy Policy</a>"))
+            })
+        }
+    }
+
+    @Test("The cookie banner links to the privacy policy")
+    func cookieBannerPrivacyLink() async throws {
+        setenv("GA_MEASUREMENT_ID", "G-TEST12345", 1)
+        defer { unsetenv("GA_MEASUREMENT_ID") }
+        try await withApp { app in
+            try await app.testing().test(.GET, "/", afterResponse: { res async in
+                #expect(res.body.string.contains("id=\"cookie-banner\""))
+                #expect(res.body.string.contains("href=\"/privacidad\">Política de privacidad</a>"))
             })
         }
     }
