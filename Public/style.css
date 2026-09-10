@@ -396,11 +396,11 @@ a { color: var(--accent-dark); }
     font-size: 18px;
     color: var(--text-soft);
     margin: 0 auto 36px;
-    max-width: 580px;
 }
+.contact-email-row { margin-bottom: 22px; }
 .contact-methods {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 22px;
 }
 .contact-method {
@@ -417,7 +417,7 @@ a { color: var(--accent-dark); }
     box-shadow: var(--shadow);
     transition: transform .18s, box-shadow .18s, border-color .18s;
 }
-.contact-method:hover {
+.contact-method-email:hover {
     transform: translateY(-4px);
     box-shadow: var(--shadow-hover);
     border-color: var(--accent);
@@ -434,7 +434,7 @@ a { color: var(--accent-dark); }
     margin-bottom: 8px;
     transition: background .18s;
 }
-.contact-method:hover .contact-icon { background: rgba(255, 127, 0, .2); }
+.contact-method-email:hover .contact-icon { background: rgba(255, 127, 0, .2); }
 .contact-icon svg { width: 28px; height: 28px; }
 .contact-label {
     font-size: 12px;
@@ -446,9 +446,30 @@ a { color: var(--accent-dark); }
     font-size: 17px;
     font-weight: 700;
     color: var(--text);
-    word-break: break-word;
 }
-.contact-method:hover .contact-value { color: var(--accent-dark); }
+.contact-method-email .contact-value { white-space: nowrap; }
+.contact-method-email:hover .contact-value { color: var(--accent-dark); }
+
+/* Phone cards: two actions (call / WhatsApp) instead of the whole card being one link. */
+.contact-actions { display: flex; gap: 10px; margin-top: 10px; }
+.contact-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--text);
+    transition: border-color .15s, background .15s;
+}
+.contact-action svg { width: 15px; height: 15px; }
+.contact-action-call { color: var(--accent-dark); }
+.contact-action-call:hover { border-color: var(--accent); background: rgba(255, 127, 0, .12); }
+.contact-action-whatsapp { color: #1fa855; border-color: #1fa855; }
+.contact-action-whatsapp:hover { background: rgba(37, 211, 102, .14); }
 
 /* ---------- Footer ---------- */
 .site-footer {
@@ -469,6 +490,14 @@ a { color: var(--accent-dark); }
 .footer-inner p { margin: 0; }
 .footer-count strong { color: var(--accent); }
 .footer-credits { color: #9a948c; }
+.footer-links a { color: #9a948c; text-decoration: underline; }
+.footer-links a:hover { color: var(--accent); }
+
+/* ---------- Legal pages (privacy policy) ---------- */
+.legal-page { max-width: 760px; }
+.legal-page h2 { font-size: 20px; margin: 32px 0 8px; }
+.legal-page h2:first-of-type { margin-top: 0; }
+.legal-page p { color: var(--text-soft); }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 860px) {

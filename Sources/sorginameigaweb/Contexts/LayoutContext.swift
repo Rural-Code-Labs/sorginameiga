@@ -47,4 +47,6 @@ struct LayoutContext: Encodable {
     let businessEmail: String
     /// Kennel contact phone, for the sitewide JSON-LD block.
     let businessPhone: String
+    /// URL of the privacy policy in the current language (footer + cookie banner).
+    let privacyURL: String
 }

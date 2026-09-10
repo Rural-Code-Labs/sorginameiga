@@ -3,6 +3,11 @@ struct HomeContext: Encodable {
     let layout: LayoutContext
 }
 
+/// Privacy policy page. The body reads `layout.t.privacyPolicyContent`.
+struct PrivacyContext: Encodable {
+    let layout: LayoutContext
+}
+
 /// A dog's thumbnail card in a listing.
 struct DogCard: Encodable {
     let id: Int
@@ -78,6 +83,22 @@ struct MediaPageContext: Encodable {
     let emptyMessage: String
 }
 
+/// A phone number with its two action links (phase 17): a plain `tel:` call
+/// and a WhatsApp chat, both built from the same Spanish local number.
+struct PhoneContact: Encodable {
+    /// Display form, e.g. "696 214 610".
+    let display: String
+    let telHref: String
+    let whatsappHref: String
+
+    init(spanishNumber: String) {
+        display = spanishNumber
+        let digits = spanishNumber.filter(\.isNumber)
+        telHref = "tel:+34\(digits)"
+        whatsappHref = "https://wa.me/34\(digits)"
+    }
+}
+
 /// Contact page (`/contacto`, `/en/contact`): contact details only, matching
 /// the current production site (the legacy form was removed).
 struct ContactContext: Encodable {
@@ -86,5 +107,5 @@ struct ContactContext: Encodable {
     /// Intro text ("write us by email, call us or contact us via WhatsApp").
     let text: String
     let email: String
-    let phones: [String]
+    let phones: [PhoneContact]
 }

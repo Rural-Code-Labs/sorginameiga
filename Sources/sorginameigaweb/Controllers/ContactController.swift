@@ -31,7 +31,7 @@ final class ContactController: RouteCollection, Sendable {
                 title: translation.contact,
                 text: translation.formText,
                 email: BusinessContact.shared.email,
-                phones: BusinessContact.shared.phones
+                phones: BusinessContact.shared.phones.map(PhoneContact.init(spanishNumber:))
             )
         )
     }

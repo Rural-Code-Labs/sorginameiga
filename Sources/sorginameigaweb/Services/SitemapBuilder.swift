@@ -12,6 +12,7 @@ enum SitemapBuilder {
         ("/cachorros", "/en/puppies"),
         ("/galeria", "/en/gallery"),
         ("/contacto", "/en/contact"),
+        ("/privacidad", "/en/privacy"),
     ]
 
     static func build(dogIDs: [Int], siteURL: String) -> String {
