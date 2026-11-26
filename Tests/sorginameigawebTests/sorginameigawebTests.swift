@@ -635,9 +635,11 @@ struct sorginameigawebTests {
         try await withApp { app in
             try await app.testing().test(.GET, "/", afterResponse: { res async in
                 #expect(res.body.string.contains("href=\"/privacidad\">Política de privacidad</a>"))
+                #expect(res.body.string.contains("Web desarrollada por <a href=\"https://www.ruralcodelabs.com\""))
             })
             try await app.testing().test(.GET, "/en", afterResponse: { res async in
                 #expect(res.body.string.contains("href=\"/en/privacy\">Privacy Policy</a>"))
+                #expect(res.body.string.contains("Web developed by <a href=\"https://www.ruralcodelabs.com\""))
             })
         }
     }

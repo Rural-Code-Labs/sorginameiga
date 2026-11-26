@@ -490,8 +490,8 @@ a { color: var(--accent-dark); }
 .footer-inner p { margin: 0; }
 .footer-count strong { color: var(--accent); }
 .footer-credits { color: #9a948c; }
-.footer-links a { color: #9a948c; text-decoration: underline; }
-.footer-links a:hover { color: var(--accent); }
+.footer-links a, .footer-credits a { color: #9a948c; text-decoration: underline; }
+.footer-links a:hover, .footer-credits a:hover { color: var(--accent); }
 
 /* ---------- Legal pages (privacy policy) ---------- */
 .legal-page { max-width: 760px; }
